@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <form id="auth" class="panel" hidden>
+    <h1>Task Manager</h1>
+    <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+    <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" minlength="8" required>
+    <button value="login">Log in</button>
+    <button value="register" class="plain">Create account</button>
+    <p class="error" role="alert"></p>
+  </form>
+
+  <main id="app" hidden>
+    <header><h1>My tasks</h1><span id="who"></span><button id="logout" class="plain">Log out</button></header>
+    <form id="task" class="panel">
+      <input type="hidden" name="id">
+      <input name="title" placeholder="What needs doing?" aria-label="Title" maxlength="120" required>
+      <textarea name="description" placeholder="Details (optional)" aria-label="Details" rows="2"></textarea>
+      <select name="status" aria-label="Status">
+        <option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option>
+      </select>
+      <input name="due" type="date" aria-label="Due date">
+      <button id="save">Add task</button>
+      <button type="reset" class="plain">Clear</button>
+      <p class="error" role="alert"></p>
+    </form>
+    <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+    <div id="board">
+      <section data-status="todo"><h2>To do</h2><ul></ul></section>
+      <section data-status="doing"><h2>In progress</h2><ul></ul></section>
+      <section data-status="done"><h2>Done</h2><ul></ul></section>
+    </div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
